@@ -1,1 +1,2 @@
-# F.A.Q.
+### 1. Why another game engine?
+Simply put, to learn. We're a group of passionate developers that want to expand our knowledge by creating a custom game engine from ground up. We would like to share this knowledge with other people, hence PolyEngine is completely open sourced (MIT license).
