@@ -37,7 +37,7 @@ else
 3. Usage of trenary conditional operator is allowed when assigning or returning a value. Never for simple conditional code execution, e.g.
 Correct: `float inv_x = (x != 0) ? 1.f/x : 0.f;`  
 Incorrect: `isValid ? DoSth() : DoSthElse();`
-4. Function/Method arguments that are custom types should be passed by const reference or r-value reference, depending on the intention. One exception from that rule is when implementation of such function must perform copy/move operation of that argument anyway, in such case it's much better (performance vise) to pass argument by value, especially when it implements move semantics.
+4. Function/Method arguments that are custom types should be passed by const reference or r-value reference, depending on the intention. One exception from that rule is when implementation of such function must perform copy/move operation of that argument anyway, in such case it's much better (performance vise) to pass argument by value, especially when it implements move semantics.  
 Normal examples: `void Foo(int a, float b, const Vector& c);`, `void Baz(Dynarray<int>&& params);`  
 Exception example: (oversimplified): `void Foo(Dynarray<int> a) { Dynarray<int> b = std::move(a); ... }`
 5. If possible and aplicable class implementation should incorporate move semantics.
