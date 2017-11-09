@@ -34,7 +34,7 @@ else
 ## 3. Coding conventions
 1. Const correctnes is very important. All methods that don't mutate state of the object must be marked `const`, or preferably, `constexpr` (if possible). All function/method/class/global fileds that can be marked `const`, or preferably, `constexpr` (if possible), should be.
 2. Usage of `mutable` is allowed in certain circumstances, mainly for caching purposes.
-3. Usage of trenary conditional operator is allowed when assigning or returning a value. Never for simple conditional code execution, e.g.
+3. Usage of trenary conditional operator is allowed when assigning or returning a value. Never for simple conditional code execution, e.g.  
 Correct: `float inv_x = (x != 0) ? 1.f/x : 0.f;`  
 Incorrect: `isValid ? DoSth() : DoSthElse();`
 4. Function/Method arguments that are custom types should be passed by const reference or r-value reference, depending on the intention. One exception from that rule is when implementation of such function must perform copy/move operation of that argument anyway, in such case it's much better (performance vise) to pass argument by value, especially when it implements move semantics.  
