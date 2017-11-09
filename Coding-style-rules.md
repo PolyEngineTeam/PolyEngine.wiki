@@ -41,7 +41,7 @@ Incorrect: `isValid ? DoSth() : DoSthElse();`
 Normal examples: `void Foo(int a, float b, const Vector& c);`, `void Baz(Dynarray<int>&& params);`  
 Exception example: (oversimplified): `void Foo(Dynarray<int> a) { Dynarray<int> b = std::move(a); ... }`
 5. If possible and aplicable class implementation should incorporate move semantics.
-6. Relying on RVO is much more preferred than passing mutable references/pointers as function arguments, e.g.
+6. Relying on RVO is much more preferred than passing mutable references/pointers as function arguments, e.g.  
 Correct: `Dynarray<int> Dynarray<T>::FindAllIdx(const T& val) {...}`  
 Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {...}`
 7. Using `Optional` is preferred (when signaling lack of value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
