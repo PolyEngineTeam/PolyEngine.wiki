@@ -6,9 +6,9 @@ In PolyEngine we wanted to establish a modern coding style that is clean, easily
 1. All class names should be written in PascalCase, e.g. `TransformComponent`, `GLRenderingDevice`.
 2. All class fields should be written in PascalCase as well, e.g. `MovementSpeed`, `ObjectID`.
 3. All local variables and constants should be written in camelCase, e.g. `lastMovementSpeed`, `tmpCache`.
-4. All global (or static, with exception to static method fields) constants should be written in all capital letters with underscores separating each word, e.g. `MEMORY_ALIGNMENT`, `MAX_COUNT`.
+4. All global (or static, with exception to static method fields) constants should be written in UPPER_CASE, e.g. `MEMORY_ALIGNMENT`, `MAX_COUNT`.
 5. All global variables should be written in PascalCase with "g" prefix, e.g. `gEngine`, `gLogger`.
-6. All defines should be written in all capital letters with underscores separating each word, e.g. `RTTI_PROPERTY(...)`, `MAX_FLOAT`.
+6. All defines should be written in UPPER_CASE, e.g. `RTTI_PROPERTY(...)`, `MAX_FLOAT`.
 7. When defining aliases `using` should be preferred to `typedef`, especially for function pointers.
 8. Use tabs to indent code instead of spaces.
 9. All engine code, if possible, should be placed under namespace `Poly`.
@@ -28,4 +28,16 @@ if(shouldUpdate)
 else
     shouldUpdate = true;
 ```
-2. Omitting brackets in if/while/for is allowed when there is only one line of code.
+2. Omitting brackets in if/while/for is allowed when there is only one line of code (statement).
+3. Indentation of each code block is mandatory.
+
+## 3. Coding conventions
+1. Const correctnes is very important. All methods that don't mutate state of the object must be marked `const`, or preferably, `constexpr` (if possible). All function/method/class/global fileds that can be marked `const`, or preferably, `constexpr` (if possible), should be.
+2. Usage of `mutable` is allowed in certain circumstances, mainly for caching purposes.
+3. Usage of trenary conditional operator is allowed when assigning or returning a value. Never for simple conditional code execution, e.g.
+Correct: `float inv_x = (x != 0) ? 1.f/x : 0.f;`  
+Incorrect: `isValid ? DoSth() : DoSthElse();`
+4. Function/Method arguments that are custom types should be passed by const reference or r-value reference, depending on the intention. One exception from that rule is when implementation of such function must perform copy/move operation of that argument anyway, in such case it's much better (performance vise) to pass argument by value, especially when it implements move semantics.
+Normal examples: `void Foo(int a, float b, const Vector& c);`, `void Baz(Dynarray<int>&& params);`  
+Exception example: (oversimplified): `void Foo(Dynarray<int> a) { Dynarray<int> b = std::move(a); ... }`
+5. If possible and aplicable class implementation should incorporate move semantics.
