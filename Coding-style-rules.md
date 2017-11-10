@@ -30,7 +30,7 @@ else
 ```
 2. Omitting brackets in if/while/for is allowed when there is only one line of code (statement).
 3. Indentation of each code block is mandatory.
-4. Always place space after `if`, `while`, `for` and `switch` statements, e.g. `if (shouldUpdate) ...`
+4. Always place space after `if`, `while`, `for` and `switch` statements, but never do it after function/method/class names e.g. `if (shouldUpdate) ...` and `Foo(...);`.
 
 ## 3. Coding conventions
 1. Const correctnessis very important. All methods that don't mutate state of the object must be marked `const`, or preferably, `constexpr` (if possible). All function/method/class/global fields that can be marked `const`, or preferably, `constexpr` (if possible), should be.
