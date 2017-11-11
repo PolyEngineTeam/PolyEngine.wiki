@@ -1,6 +1,6 @@
 In PolyEngine, we wanted to establish a modern coding style that is easily readable, clean, maintainable, explicit and compliant with gaming industry conventions. Any suggestions for changes are welcome.
 
-**WARNING! This guidelines are currently work in progress.**
+**WARNING! These guidelines are currently work in progress.**
 
 ## 1. General naming scheme
 1. All class names should be written in PascalCase, e.g. `TransformComponent`, `GLRenderingDevice`.
