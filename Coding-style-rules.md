@@ -46,3 +46,4 @@ Exception example: (oversimplified): `void Foo(Dynarray<int> a) { Dynarray<int> 
 Correct: `Dynarray<int> Dynarray<T>::FindAllIdx(const T& val) {...}`  
 Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {...}`
 7. Using `Optional` is preferred (when signaling lack of value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
+8. Usage of `this->` is discouraged and should be used only when necessary. Variable renaming is preferred in such case.
