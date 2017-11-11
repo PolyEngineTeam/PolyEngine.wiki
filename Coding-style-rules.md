@@ -1,6 +1,6 @@
-In PolyEngine we wanted to establish a modern coding style that is clean, easily readable, maintainable, explicit and compliant with gaming industry conventions. Suggestions for changes are welcome.
+In PolyEngine, we wanted to establish a modern coding style that is easily readable, clean, maintainable, explicit and compliant with gaming industry conventions. Any suggestions for changes are welcome.
 
-**WARNING! This guidelines are work in progress.**
+**WARNING! This guidelines are currently work in progress.**
 
 ## 1. General naming scheme
 1. All class names should be written in PascalCase, e.g. `TransformComponent`, `GLRenderingDevice`.
@@ -14,7 +14,7 @@ In PolyEngine we wanted to establish a modern coding style that is clean, easily
 9. All engine code, if possible, should be placed under namespace `Poly`.
 
 ## 2. Code layout
-1. All brackets should be placed in new line of code. Exceptions are: 
+1. All brackets should be placed in a new line of code. Exceptions are as follows: 
 * Very short or empty method/functions/lambdas definitions, in such case these definitions should be placed in one line.
 * Constructor calls using brackets.
 
@@ -30,20 +30,20 @@ else
 ```
 2. Omitting brackets in if/while/for is allowed when there is only one line of code (statement).
 3. Indentation of each code block is mandatory.
-4. Always place space after `if`, `while`, `for` and `switch` statements, but never do it after function/method/class names e.g. `if (shouldUpdate) ...` and `Foo(...);`.
+4. Always place space after `if`, `while`, `for`, and `switch` statements but never do it after function/method/class names e.g. `if (shouldUpdate) ...` and `Foo(...);`.
 
 ## 3. Coding conventions
-1. Const correctnessis very important. All methods that don't mutate state of the object must be marked `const`, or preferably, `constexpr` (if possible). All function/method/class/global fields that can be marked `const`, or preferably, `constexpr` (if possible), should be.
+1. Const correctness is very important. All methods that don't mutate state of the object must be marked as `const` or, preferably, `constexpr` (if possible). All function/method/class/global fields that can be marked as `const` or, preferably, `constexpr` should be made so.
 2. Usage of `mutable` is allowed in certain circumstances, mainly for caching purposes.
-3. Usage of ternary conditional operator is allowed when assigning or returning a value. Never use it for simple conditional code execution, e.g.  
+3. Usage of ternary conditional operator is allowed when assigning or returning a value. Never use it for simple conditional code execution, i.e.  
 Correct: `float inv_x = (x != 0) ? 1.f/x : 0.f;`  
 Incorrect: `isValid ? DoSth() : DoSthElse();`
 4. Function/Method arguments that are custom types should be passed by const reference or r-value reference, depending on the intention. One exception from that rule is when implementation of such function must perform copy/move operation of that argument anyway, in such case it's much better (performance vise) to pass argument by value, especially when it implements move semantics.  
 Normal examples: `void Foo(int a, float b, const Vector& c);`, `void Baz(Dynarray<int>&& params);`  
 Exception example: (oversimplified): `void Foo(Dynarray<int> a) { Dynarray<int> b = std::move(a); ... }`
-5. If possible and applicable class implementation should incorporate move semantics.
-6. Relying on RVO is much more preferred than passing mutable references/pointers as function arguments, e.g.  
+5. If possible and applicable for a given class move semantics should be implemented.
+6. Relying on RVO is preferred over passing mutable references/pointers as function arguments, e.g.  
 Correct: `Dynarray<int> Dynarray<T>::FindAllIdx(const T& val) {...}`  
 Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {...}`
-7. Using `Optional` is preferred (when signaling lack of value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
-8. Usage of `this->` is discouraged and should be used only when necessary. Variable renaming is preferred in such case.
+7. Using `Optional` is preferred (in case of a lack of meaningful returned value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
+8. Usage of `this->` is discouraged and should only be used when necessary. Variable renaming is preferred in such case.
