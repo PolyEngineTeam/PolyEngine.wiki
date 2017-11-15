@@ -47,3 +47,4 @@ Correct: `Dynarray<int> Dynarray<T>::FindAllIdx(const T& val) {...}`
 Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {...}`
 7. Using `Optional` is preferred (in case of a lack of meaningful returned value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
 8. Usage of `this->` is discouraged and should only be used when necessary. Variable renaming is preferred in such case.
+9. Usage of exceptions is forbidden in performance sensitive parts of code. This rule is relaxed in areas like resource loading, networking, etc. or when using libraries that do not provide any other way of error handling. In such case separate exception types should be derived to describe the error.
