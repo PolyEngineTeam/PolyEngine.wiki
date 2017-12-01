@@ -48,3 +48,10 @@ Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {.
 7. Using `Optional` is preferred (in case of a lack of meaningful returned value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
 8. Usage of `this->` is discouraged and should only be used when necessary. Variable renaming is preferred in such case.
 9. Usage of exceptions is forbidden in performance sensitive parts of code. This rule is relaxed in areas like resource loading, networking, etc. or when using libraries that do not provide any other way of error handling. In such case separate exception types should be derived to describe the error.
+
+## 4. Comments and documentation
+1. It's always better to write self documenting code, than to write hard to understand code and later explain it with comments. Nevertheless sometimes it's impossible, especially when working with foreign API.
+2. Comments should be used to explain every operation that is not easily understandable by reading the operation itself. 3. For single line comments `// ...` is preferred to `/* ... */`, which should be used for big blocks of coments. There should always be a space between `//` or `/*` and comment text itself, e.g. good: `// Correct comment`, e.g. bad: `//Invalid comment`.
+4. For documentation we use doxygen ( http://www.stack.nl/~dimitri/doxygen/ ). All doxygen comments should start with `///` and all doxygen directives should be prefixed with `@` instead of `\`, e.g.: `/// @param value The value of aregument.` instead of `/** \param value The value of argument. */`.
+5. All comments and documentation should be strictly meritorical. If a comment does not help to understand the code, or the reason for its usage then it's irrelevant and must be removed. There is no place for sarcasm, jokes and swearing in this project's code base.
+6. Todo's should be marked with `// @todo` in implementation and `/// @todo` in documentation. Same applies for fixme. e.g.: `// @fixme Optimize this implementation`.
