@@ -48,6 +48,7 @@ Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {.
 7. Using `Optional` is preferred (in case of a lack of meaningful returned value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
 8. Usage of `this->` is discouraged and should only be used when necessary. Variable renaming is preferred in such case.
 9. Usage of exceptions is forbidden in performance sensitive parts of code. This rule is relaxed in areas like resource loading, networking, etc. or when using libraries that do not provide any other way of error handling. In such case separate exception types should be derived to describe the error.
+10. Includes from the same project should be done using double quotes and includes from other projects should be done using angle brackets, e.g. include in engine from core `#include <RTTI.hpp>`, include in engine from engine `#include "MeshrederingComponent.hpp"`.
 
 ## 4. Comments and documentation
 1. It's always better to write self documenting code, than to write hard to understand code and later explain it with comments. Nevertheless sometimes it's impossible, especially when working with foreign API.
