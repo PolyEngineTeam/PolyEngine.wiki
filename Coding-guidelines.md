@@ -31,6 +31,17 @@ else
 2. Omitting brackets in if/while/for is allowed when there is only one line of code (statement).
 3. Indentation of each code block is mandatory.
 4. Always place space after `if`, `while`, `for`, and `switch` statements but never do it after function/method/class names e.g. `if (shouldUpdate) ...` and `Foo(...);`.
+5. When using initialization list in class constructor `:` should be placed in new line and indented, followed by fields initialization. Bracket that signals start of constructor body should be placed in next line, unless body of the constructor is empty, e.g.
+```
+Foo::Foo(int a, int b)
+  : A(a), B(b)
+{
+  Init();
+}
+
+Baz::Baz(int v)
+  : Val(v) {}
+```
 
 ## 3. Coding conventions
 1. Const correctness is very important. All methods that don't mutate state of the object must be marked as `const` or, preferably, `constexpr` (if possible). All function/method/class/global fields that can be marked as `const` or, preferably, `constexpr` should be made so.
@@ -49,6 +60,17 @@ Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {.
 8. Usage of `this->` is discouraged and should only be used when necessary. Variable renaming is preferred in such case.
 9. Usage of exceptions is forbidden in performance sensitive parts of code. This rule is relaxed in areas like resource loading, networking, etc. or when using libraries that do not provide any other way of error handling. In such case separate exception types should be derived to describe the error.
 10. Includes from the same project should be done using double quotes and includes from other projects should be done using angle brackets, e.g. include in engine from core `#include <RTTI.hpp>`, include in engine from engine `#include "MeshrederingComponent.hpp"`.
+11. All class fields that do not have default values should be initalized to default value in class declaration, e.g.
+```
+struct Foo
+{
+  int X = 0;
+  int* Ptr = nullptr;
+  std::unique_ptr<int> Uptr; // does not require initialization, it is initailized to nullptr by unique_ptr implementation.
+};
+```
+12. Forward declaration of structs, classes, enums, typedefs etc. in header files are much more preferred then additional includes.
+13. Usage of plain enums is prohibited. Instead, type safe `enum class` should be used. Using custom underlying types for enums is discouraged, but not prohibited.
 
 ## 4. Comments and documentation
 1. It's always better to write self documenting code, than to write hard to understand code and later explain it with comments. Nevertheless sometimes it's impossible, especially when working with foreign API.
