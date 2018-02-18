@@ -3,17 +3,17 @@
     * Example projects at https://github.com/KNTGPolygon/PolyEngineExamples
 2. Clone those repositories to your Windows PC (only Windows 7+ 64-bit supported)
 3. Install:
-    * Cmake from [here](https://cmake.org/download/). When asked to add cmake to path anwser yes.
-    * Visual Studio 2017 from [here](https://www.visualstudio.com/downloads/). When chosing packages to instal opt for:
+    * Cmake from [here](https://cmake.org/download/). When asked to add cmake to path answer yes.
+    * Visual Studio 2017 from [here](https://www.visualstudio.com/downloads/). When choosing packages to install opt for:
       * C++ programming package
       * Windows 8.1 SDK
       * Toolset v141
     * Qt 5.10 with MSVC 2017 64-bit toolset from [here](https://www.qt.io/download)
-    * Python 3.6+ from [here](https://www.python.org/downloads/). When asked to add python to path anwser yes.
+    * Python 3.6+ from [here](https://www.python.org/downloads/). When asked to add python to path answer yes.
     * OpenAL redist from `<PolyEngine repository path>\PolyEngine\ThirdParty\OpenAL\redist\oalinst.exe`.
     * You may need to install DirectX SDK if cmake fails to locate OpenGL library.
 4. Change environmental variables:
-    * Add new variable `QTDIR` and set it to the root directory of qt's MSVC 2017 64-bit toolset, eg. `C:\Qt\5.10.0\msvc2017_64`.
+    * Add new variable `QTDIR` and set it to the root directory of qt's MSVC 2017 64-bit toolset, e.g. `C:\Qt\5.10.0\msvc2017_64`.
     * Add `%QTDIR%\bin` to `PATH` environment variable.
 5. Use cmake to create raw engine solution file or use `ProjectTool.py` script to create solution file for game project. That's it.
 
