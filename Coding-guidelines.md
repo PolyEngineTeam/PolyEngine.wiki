@@ -83,7 +83,7 @@ struct Foo
 
 ## 4. Comments and documentation
 1. It's always better to write self documenting code, than to write hard to understand code and later explain it with comments. Nevertheless sometimes it's impossible, especially when working with foreign API.
-2. Comments should be used to explain every operation that is not easily understandable by reading the operation itself. 3. For single line comments `// ...` is preferred to `/* ... */`, which should be used for big blocks of coments. There should always be a space between `//` or `/*` and comment text itself, e.g. good: `// Correct comment`, e.g. bad: `//Invalid comment`.
+2. Comments should be used to explain every operation that is not easily understandable by reading the operation itself. 3. For single line comments `// ...` is preferred to `/* ... */`, which should be used for big blocks of comments. There should always be a space between `//` or `/*` and comment text itself, e.g. good: `// Correct comment`, e.g. bad: `//Invalid comment`.
 4. For documentation we use doxygen ( http://www.stack.nl/~dimitri/doxygen/ ). All doxygen comments should start with `///` and all doxygen directives should be prefixed with `@` instead of `\`, e.g.: `/// @param value The value of aregument.` instead of `/** \param value The value of argument. */`.
 5. All comments and documentation should be strictly meritorical. If a comment does not help to understand the code, or the reason for its usage then it's irrelevant and must be removed. There is no place for sarcasm, jokes and swearing in this project's code base.
 6. Todo's should be marked with `// @todo` in implementation and `/// @todo` in documentation. Same applies for fixme, note, remark, etc., e.g.: `// @fixme Optimize this implementation`.
