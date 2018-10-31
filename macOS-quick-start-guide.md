@@ -1,3 +1,5 @@
+**WARNING: Due to Apple dropping OpenGL support rendering on macOS is currently unsupported. We still support UnitTests on macOS. The support will return with the new renderer implementation that is WiP right now.**
+
 1. Fork necessary repositories:
     * Engine at https://github.com/KNTGPolygon/PolyEngine
     * Example projects at https://github.com/KNTGPolygon/PolyEngineExamples
