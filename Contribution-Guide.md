@@ -16,7 +16,6 @@ So you want to be PolyEngine contributor? Follow this guide.
 
 ## General tips
 * Multiple small PR are much better than one big PR. If you're adding a lot of files (eg. when adding a library headers) it would be better to create two PR: first with just library files and necessary Cmake setup, second with all library usage.
-* 
 
 ## Feature Owners:
 * Rendering -> Michał Kłoś @sp0lsh
