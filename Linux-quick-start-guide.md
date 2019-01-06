@@ -1,3 +1,5 @@
+This guide is based on Ubuntu 18.04 image. Other Linux versions may require some tweaking to work. Good source of inspiration are dockerfiles in `Scripts/Docker` and `travis.yml` file in the repository root.
+
 1. Fork necessary repositories:
     * Engine at https://github.com/KNTGPolygon/PolyEngine
     * Example projects at https://github.com/KNTGPolygon/PolyEngineExamples
