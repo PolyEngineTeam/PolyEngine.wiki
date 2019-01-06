@@ -10,11 +10,12 @@
       * Toolset v141
     * Qt 5.10 with MSVC 2017 64-bit toolset from [here](https://www.qt.io/download)
     * Python 3.6+ from [here](https://www.python.org/downloads/). When asked to add python to path answer yes.
-    * OpenAL redist from `<PolyEngine repository path>\PolyEngine\ThirdParty\OpenAL\redist\oalinst.exe`.
+    * Python modules: `pip install gitpython`
     * You may need to install DirectX SDK if cmake fails to locate OpenGL library.
 4. Change environmental variables:
     * Add new variable `QTDIR` and set it to the root directory of qt's MSVC 2017 64-bit toolset, e.g. `C:\Qt\5.10.0\msvc2017_64`.
     * Add `%QTDIR%\bin` to `PATH` environment variable.
+5. Use `InitializeSubmodules.py` script to initialize all submodules, update them and apply our patches.
 5. Use `ProjectTool.py` script to create solution file for game project or just for engine (`-p` option). That's it.
 
 **TODO write `ProjectTool.py` script tutorial.**
