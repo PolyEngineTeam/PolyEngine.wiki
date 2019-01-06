@@ -13,5 +13,3 @@
     * cmake
 5. Use `InitializeSubmodules.py` script to initialize all submodules, update them and apply our patches.
 6. Use `ProjectTool.py` script to create solution file for game project or just for engine (`-p` option). That's it.
-
-**TODO write `ProjectTool.py` script tutorial.**
