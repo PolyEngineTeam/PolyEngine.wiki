@@ -4,14 +4,15 @@ In PolyEngine, we wanted to establish a modern coding style that is easily reada
 
 ## 1. General naming scheme
 1. All class names should be written in PascalCase, e.g. `TransformComponent`, `GLRenderingDevice`.
-2. All class fields should be written in PascalCase as well, e.g. `MovementSpeed`, `ObjectID`.
+2. All class fields names should be written in camelCase, e.g. `movementSpeed`, `objectID`. Additionally private and protected members should be marked with `m_` prefix, e.g. `m_myPrivateField`.
 3. All local variables and constants should be written in camelCase, e.g. `lastMovementSpeed`, `tmpCache`.
-4. All global (or static, with exception to static method fields) constants should be written in UPPER_CASE, e.g. `MEMORY_ALIGNMENT`, `MAX_COUNT`.
-5. All global variables should be written in PascalCase with "g" prefix, e.g. `gEngine`, `gLogger`.
-6. All defines should be written in UPPER_CASE, e.g. `RTTI_PROPERTY(...)`, `MAX_FLOAT`.
-7. When defining aliases `using` should be preferred to `typedef`, especially for function pointers.
-8. Use tabs to indent code instead of spaces.
-9. All engine code, if possible, should be placed under namespace `Poly`.
+4. All functions/methods should be written in camelCase, e.g. `update()`, `getSize()`.
+5. All global (or static, with exception to static method fields) constants should be written in UPPER_CASE, e.g. `MEMORY_ALIGNMENT`, `MAX_COUNT`.
+6. All global variables should be written in camelCase with "g_" prefix, e.g. `g_engine`, `g_logger`.
+7. All defines should be written in UPPER_CASE, e.g. `MY_MACRO(...)`, `MAX_FLOAT`.
+8. When defining aliases `using` should be preferred to `typedef`, especially for function pointers.
+9. Use tabs to indent code instead of spaces.
+10. All engine code, if possible, should be placed under namespace `Poly`.
 
 ## 2. Code layout
 1. All brackets should be placed in a new line of code. Exceptions are as follows: 
@@ -39,7 +40,7 @@ if (Foo()
 }
 ```
 3. Indentation of each code block is mandatory.
-4. Always place space after `if`, `while`, `for`, and `switch` statements but never do it after function/method/class names e.g. `if (shouldUpdate) ...` and `Foo(...);`.
+4. Always place space after `if`, `while`, `for`, and `switch` statements but never do it after function/method/class names e.g. `if (shouldUpdate) ...` and `foo(...);`.
 5. When using initialization list in class constructor `:` should be placed in new line and indented, followed by fields initialization. Bracket that signals start of constructor body should be placed in next line, unless body of the constructor is empty, e.g.
 ```
 Foo::Foo(int a, int b)
@@ -50,6 +51,14 @@ Foo::Foo(int a, int b)
 
 Baz::Baz(int v)
   : Val(v) {}
+
+Faz::Faz(int a, int b, int c)
+  : A(a)
+  , B(b)
+  , C(c)
+{
+  Init();
+}
 ```
 
 ## 3. Coding conventions
@@ -65,10 +74,10 @@ Exception example: (oversimplified): `void Foo(Dynarray<int> a) { Dynarray<int> 
 6. Relying on RVO is preferred over passing mutable references/pointers as function arguments, e.g.  
 Correct: `Dynarray<int> Dynarray<T>::FindAllIdx(const T& val) {...}`  
 Incorrect: `void Dynarray<T>::FindAllIdx(const T& val, Dynarray<int>& result) {...}`
-7. Using `Optional` is preferred (in case of a lack of meaningful returned value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
+7. Using `std::optional` is preferred (in case of a lack of meaningful returned value) to using magic values, e.g. using value -1 when returning int to imply that sth was not found.
 8. Usage of `this->` is discouraged and should only be used when necessary. Variable renaming is preferred in such case.
 9. Usage of exceptions is forbidden in performance sensitive parts of code. This rule is relaxed in areas like resource loading, networking, etc. or when using libraries that do not provide any other way of error handling. In such case separate exception types should be derived to describe the error.
-10. Includes from the same project should be done using double quotes and includes from other projects should be done using angle brackets, e.g. include in engine from core `#include <RTTI.hpp>`, include in engine from engine `#include "MeshrederingComponent.hpp"`.
+10. Includes using double quotes are prohibited. All includes should be done with angle brackets, e.g. `#include <RTTI.hpp>`
 11. All class fields that do not have default values should be initalized to default value in class declaration, e.g.
 ```
 struct Foo
@@ -78,7 +87,7 @@ struct Foo
   std::unique_ptr<int> Uptr; // does not require initialization, it is initailized to nullptr by unique_ptr implementation.
 };
 ```
-12. Forward declaration of structs, classes, enums, typedefs etc. in header files are much more preferred then additional includes.
+12. Forward declaration of structs, classes, enums, typedefs etc. in header files are much more preferred than additional includes.
 13. Usage of plain enums is prohibited. Instead, type safe `enum class` should be used. Using custom underlying types for enums is discouraged, but not prohibited.
 
 ## 4. Comments and documentation
@@ -86,4 +95,4 @@ struct Foo
 2. Comments should be used to explain every operation that is not easily understandable by reading the operation itself. 3. For single line comments `// ...` is preferred to `/* ... */`, which should be used for big blocks of comments. There should always be a space between `//` or `/*` and comment text itself, e.g. good: `// Correct comment`, e.g. bad: `//Invalid comment`.
 4. For documentation we use doxygen ( http://www.stack.nl/~dimitri/doxygen/ ). All doxygen comments should start with `///` and all doxygen directives should be prefixed with `@` instead of `\`, e.g.: `/// @param value The value of aregument.` instead of `/** \param value The value of argument. */`.
 5. All comments and documentation should be strictly meritorical. If a comment does not help to understand the code, or the reason for its usage then it's irrelevant and must be removed. There is no place for sarcasm, jokes and swearing in this project's code base.
-6. Todo's should be marked with `// @todo` in implementation and `/// @todo` in documentation. Same applies for fixme, note, remark, etc., e.g.: `// @fixme Optimize this implementation`.
+6. Todo's should be marked with `// @todo` in implementation and `/// @todo` in documentation. Same applies for fixme, note, remark, etc., e.g.: `// @fixme Optimize this implementation`. If possible a person responsible for such annotation should be mentioned.
