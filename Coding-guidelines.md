@@ -12,7 +12,8 @@ In PolyEngine, we wanted to establish a modern coding style that is easily reada
 7. All defines should be written in UPPER_CASE, e.g. `MY_MACRO(...)`, `MAX_FLOAT`.
 8. When defining aliases `using` should be preferred to `typedef`, especially for function pointers.
 9. Use tabs to indent code instead of spaces.
-10. All engine code, if possible, should be placed under namespace `Poly`.
+10. All engine code, if possible, should be placed under namespace `pe`. Each engine component should introduce his own nested namespace derived from the component name, e.g. `pe::core`, `pe::engine`, etc.
+11. Each namespace directly correlates to directories in the filesystem starting after `Src` directory.
 
 ## 2. Code layout
 1. All brackets should be placed in a new line of code. Exceptions are as follows: 
